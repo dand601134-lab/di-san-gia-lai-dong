@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Di Sản Gia Lai Đông - Mạch nguồn văn hóa – Kết nối tương lai</title>
+    <style>
+        :root {
+            --bg-color: #faf7f2;
+            --text-color: #2c221e;
+            --primary: #8b261d; /* Đỏ bazan */
+            --secondary: #2d4a3e; /* Xanh đại ngàn */
+            --accent: #d49a3a; /* Vàng nghệ */
+            --card-bg: #ffffff;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+        header {
+            background: linear-gradient(135deg, var(--primary), #4a1510);
+            color: #fff;
+            padding: 3rem 1.5rem;
+            text-align: center;
+        }
+        header h1 { font-size: 2rem; letter-spacing: 1px; margin-bottom: 0.5rem; text-transform: uppercase; }
+        header .slogan { font-size: 1.15rem; font-weight: 500; color: #f5d08a; margin-bottom: 0.4rem; }
+        header .tagline { font-size: 0.95rem; opacity: 0.9; font-style: italic; }
+
+        nav {
+            background: var(--secondary);
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1rem;
+            flex-wrap: wrap;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        nav button {
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.3);
+            color: #fff;
+            padding: 0.45rem 1.1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            transition: 0.2s;
+        }
+        nav button.active, nav button:hover {
+            background: var(--accent);
+            color: #1a1412;
+            border-color: var(--accent);
+            font-weight: 600;
+        }
+
+        .container { max-width: 1000px; margin: 2rem auto; padding: 0 1.2rem; }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+            border-top: 4px solid var(--primary);
+            padding: 1.4rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .badge {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            background: #f0e6d8;
+            color: var(--primary);
+            margin-bottom: 0.75rem;
+            width: fit-content;
+        }
+        .card h3 { font-size: 1.2rem; margin-bottom: 0.6rem; color: var(--secondary); }
+        .card p { font-size: 0.95rem; color: #524640; margin-bottom: 1rem; }
+        .card .meta { font-size: 0.85rem; color: #8c7b72; border-top: 1px solid #eee; padding-top: 0.6rem; }
+
+        footer {
+            background: #231b18;
+            color: #d6ccc6;
+            text-align: center;
+            padding: 2.5rem 1rem;
+            margin-top: 3rem;
+        }
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 1rem 0;
+            flex-wrap: wrap;
+        }
+        .social-links a {
+            color: #fff;
+            text-decoration: none;
+            background: var(--primary);
+            padding: 0.5rem 1.2rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        .social-links a:hover { opacity: 0.85; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Di Sản Gia Lai Đông</h1>
+        <div class="slogan">Mạch nguồn văn hóa – Kết nối tương lai</div>
+        <div class="tagline">Khám phá · Lưu giữ · Lan tỏa</div>
+    </header>
+
+    <nav id="filter-menu">
+        <button class="active" onclick="filterItems('all', this)">Tất cả</button>
+        <button onclick="filterItems('kham-pha', this)">Khám phá</button>
+        <button onclick="filterItems('luu-giu', this)">Lưu giữ</button>
+        <button onclick="filterItems('lan-toa', this)">Lan tỏa</button>
+    </nav>
+
+    <main class="container">
+        <div class="grid" id="content-grid"></div>
+    </main>
+
+    <footer>
+        <h3>Kết nối cùng Di Sản Gia Lai Đông</h3>
+        <div class="social-links">
+            <a href="#" target="_blank">Facebook Fanpage</a>
+            <a href="#" target="_blank">Kênh TikTok</a>
+            <a href="#" target="_blank">Zalo Cộng Đồng</a>
+        </div>
+        <p style="font-size: 0.85rem; opacity: 0.7;">© 2026 Dự án Di Sản Gia Lai Đông. Thiết kế tối ưu tốc độ.</p>
+    </footer>
+
+    <script>
+        // Dữ liệu mẫu - Bạn có thể thêm bài mới trực tiếp tại đây
+        const heritageData = [
+            {
+                category: "kham-pha",
+                label: "Khám phá",
+                title: "Không gian văn hóa Cồng chiêng Tây Nguyên",
+                desc: "Tìm hiểu nghệ thuật diễn tấu cồng chiêng của đồng bào Bahnar tại vùng phía Đông Gia Lai (Kbang, Kông Chro, Đak Pơ).",
+                location: "Kbang - Kông Chro, Gia Lai"
+            },
+            {
+                category: "kham-pha",
+                label: "Khám phá",
+                title: "Quần thể di tích Tây Sơn Thượng Đạo",
+                desc: "Dấu ấn lịch sử hào hùng gắn liền với buổi đầu dựng nghiệp của anh em nhà Tây Sơn tại vùng đất An Khê.",
+                location: "Thị xã An Khê, Gia Lai"
+            },
+            {
+                category: "luu-giu",
+                label: "Lưu giữ",
+                title: "Thư viện số Nhà Rông truyền thống",
+                desc: "Lưu trữ hình ảnh, kiến trúc mái rìu đặc trưng và kỹ thuật đan lát mây tre thủ công của các nghệ nhân cao tuổi.",
+                location: "Tư liệu số hóa 2026"
+            },
+            {
+                category: "luu-giu",
+                label: "Lưu giữ",
+                title: "Kho tư liệu Sử thi & Dân ca Bahnar",
+                desc: "Ghi âm và biên dịch các bài hát kể sử thi (H'mon) truyền miệng đang đứng trước nguy cơ mai một.",
+                location: "Dự án bảo tồn âm thanh"
+            },
+            {
+                category: "lan-toa",
+                label: "Lan tỏa",
+                title: "Hành trình đưa di sản vào trường học",
+                desc: "Chuỗi hoạt động trải nghiệm văn hóa bản địa dành cho học sinh, sinh viên kết nối cùng các kênh TikTok và Facebook.",
+                location: "Hoạt động cộng đồng"
+            },
+            {
+                category: "lan-toa",
+                label: "Lan tỏa",
+                title: "Bản đồ số du lịch văn hóa Gia Lai Đông",
+                desc: "Kết nối các điểm đến di sản, làng nghề dệt thổ cẩm và ẩm thực địa phương giúp du khách dễ dàng trải nghiệm.",
+                location: "Kết nối tương lai"
+            }
+        ];
+
+        function renderCards(filter) {
+            const grid = document.getElementById('content-grid');
+            const filtered = filter === 'all' ? heritageData : heritageData.filter(item => item.category === filter);
+            
+            grid.innerHTML = filtered.map(item => `
+                <article class="card">
+                    <div>
+                        <span class="badge">${item.label}</span>
+                        <h3>${item.title}</h3>
+                        <p>${item.desc}</p>
+                    </div>
+                    <div class="meta">📍 ${item.location}</div>
+                </article>
+            `).join('');
+        }
+
+        function filterItems(category, btn) {
+            document.querySelectorAll('#filter-menu button').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderCards(category);
+        }
+
+        // Khởi chạy lần đầu
+        renderCards('all');
+    </script>
+</body>
+</html>
